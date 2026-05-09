@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Physical Intelligence vs. Generalist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: {
+          pi:  { 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5' },
+          gen: { 400: '#34d399', 500: '#10b981', 600: '#059669' },
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; }
+  video { background: #000; }
+  .badge-pi  { background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%); }
+  .badge-gen { background: linear-gradient(135deg, #10b981 0%, #047857 100%); }
+  .video-wrap {
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+  }
+  .video-wrap video { width: 100%; height: 100%; object-fit: contain; }
+  .ctl-btn { transition: all 0.15s ease; }
+  .ctl-btn:hover { transform: translateY(-1px); }
+  .stat-block {
+    background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+</style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased min-h-screen">
+
+<header class="max-w-7xl mx-auto px-6 pt-12 pb-8 md:pt-16">
+  <div class="text-[11px] uppercase tracking-[0.3em] text-slate-500 mb-3">Robotics Foundation Models</div>
+  <h1 class="text-4xl md:text-6xl font-bold tracking-tight leading-[1.05]">
+    <span class="bg-gradient-to-r from-pi-400 to-pi-600 bg-clip-text text-transparent">Physical Intelligence</span>
+    <span class="text-slate-600 font-light"> vs. </span>
+    <span class="bg-gradient-to-r from-gen-400 to-gen-600 bg-clip-text text-transparent">Generalist</span>
+  </h1>
+  <p class="mt-4 text-slate-400 max-w-2xl">Side-by-side comparison across two manipulation tasks.</p>
+
+  <div class="mt-6 flex items-center gap-3">
+    <button id="play-all" class="ctl-btn rounded-full bg-white text-slate-900 px-5 py-2.5 text-sm font-semibold flex items-center gap-2 hover:bg-slate-100">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      Play all
+    </button>
+    <button id="pause-all" class="ctl-btn rounded-full bg-slate-800 text-slate-100 px-5 py-2.5 text-sm font-semibold flex items-center gap-2 hover:bg-slate-700 border border-slate-700">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      Pause all
+    </button>
+    <button id="restart-all" class="ctl-btn rounded-full bg-slate-800 text-slate-100 px-5 py-2.5 text-sm font-semibold flex items-center gap-2 hover:bg-slate-700 border border-slate-700">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V1L7 6l5 5V7c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8z"/></svg>
+      Restart
+    </button>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 pb-20 space-y-12">
+
+  <!-- Task 1: Box building -->
+  <section class="rounded-3xl bg-slate-900/60 border border-slate-800 p-6 md:p-8">
+    <div class="mb-6">
+      <div class="text-[11px] uppercase tracking-[0.25em] text-slate-500 mb-2">Task 01</div>
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Box building</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+      <!-- Pi: Box -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="badge-pi text-white text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded">Pi</span>
+          <span class="text-sm font-medium text-slate-200">Physical Intelligence</span>
+        </div>
+        <div class="stat-block rounded-xl px-4 py-3 flex items-baseline justify-between">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-slate-400">Success rate</span>
+          <span class="text-2xl font-bold text-pi-400">88<span class="text-slate-500 text-base font-medium">%</span></span>
+        </div>
+        <div class="video-wrap">
+          <video class="comparison-video" data-group="box" src="videos/Pi_box.mp4" controls preload="metadata" playsinline></video>
+        </div>
+      </div>
+
+      <!-- Gen: Box -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="badge-gen text-white text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded">Gen</span>
+          <span class="text-sm font-medium text-slate-200">Generalist</span>
+        </div>
+        <div class="stat-block rounded-xl px-4 py-3 flex items-baseline justify-between">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-slate-400">Success rate</span>
+          <span class="text-2xl font-bold text-gen-400">99<span class="text-slate-500 text-base font-medium">%+</span></span>
+        </div>
+        <div class="video-wrap">
+          <video class="comparison-video" data-group="box" src="videos/Generalist_Box_Single.mp4" controls preload="metadata" playsinline></video>
+        </div>
+        <h3 class="text-lg md:text-xl font-semibold text-slate-100 tracking-tight pt-2">200 successful demos in a row</h3>
+        <div class="video-wrap">
+          <video src="videos/Generalist_Folds_Boxes_200_Times.mp4" controls preload="metadata" playsinline></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Task 2: Laundry folding -->
+  <section class="rounded-3xl bg-slate-900/60 border border-slate-800 p-6 md:p-8">
+    <div class="mb-6">
+      <div class="text-[11px] uppercase tracking-[0.25em] text-slate-500 mb-2">Task 02</div>
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Laundry folding</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+      <!-- Pi: Laundry -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="badge-pi text-white text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded">Pi</span>
+          <span class="text-sm font-medium text-slate-200">Physical Intelligence</span>
+        </div>
+        <div class="stat-block rounded-xl px-4 py-3 flex items-baseline justify-between">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-slate-400">Success rate</span>
+          <span class="text-2xl font-bold text-pi-400">96<span class="text-slate-500 text-base font-medium">%</span></span>
+        </div>
+        <div class="video-wrap">
+          <video class="comparison-video" data-group="laundry" src="videos/Pi_Laundry.mp4" controls preload="metadata" playsinline></video>
+        </div>
+      </div>
+
+      <!-- Gen: Laundry -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="badge-gen text-white text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded">Gen</span>
+          <span class="text-sm font-medium text-slate-200">Generalist</span>
+        </div>
+        <div class="stat-block rounded-xl px-4 py-3 flex items-baseline justify-between">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-slate-400">Success rate</span>
+          <span class="text-2xl font-bold text-gen-400">99<span class="text-slate-500 text-base font-medium">%+</span></span>
+        </div>
+        <div class="video-wrap">
+          <video class="comparison-video" data-group="laundry" src="videos/Generalist_Folding_Single.mp4" controls preload="metadata" playsinline></video>
+        </div>
+        <h3 class="text-lg md:text-xl font-semibold text-slate-100 tracking-tight pt-2">86 successful demos in a row</h3>
+        <div class="video-wrap">
+          <video src="videos/Generalist_Folds_Shirt_86_Times.mp4" controls preload="metadata" playsinline></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-slate-800">
+  <div class="max-w-7xl mx-auto px-6 py-6 text-xs text-slate-500">
+    Robotics Foundation Models · Comparison
+  </div>
+</footer>
+
+<script>
+  // Play-all / pause-all / restart only target the four main comparison videos.
+  // The supporting demo videos (200 reps / 86 reps) remain independent.
+  const mainVideos = () => Array.from(document.querySelectorAll('video.comparison-video'));
+
+  document.getElementById('play-all').addEventListener('click', () => {
+    mainVideos().forEach(v => { v.play().catch(() => {}); });
+  });
+  document.getElementById('pause-all').addEventListener('click', () => {
+    mainVideos().forEach(v => v.pause());
+  });
+  document.getElementById('restart-all').addEventListener('click', () => {
+    mainVideos().forEach(v => { v.currentTime = 0; v.play().catch(() => {}); });
+  });
+
+  // Sync play/pause within each comparison pair.
+  mainVideos().forEach(v => {
+    v.addEventListener('play', () => {
+      const group = v.dataset.group;
+      document.querySelectorAll(`video.comparison-video[data-group="${group}"]`).forEach(other => {
+        if (other !== v && other.paused) other.play().catch(() => {});
+      });
+    });
+    v.addEventListener('pause', () => {
+      const group = v.dataset.group;
+      document.querySelectorAll(`video.comparison-video[data-group="${group}"]`).forEach(other => {
+        if (other !== v && !other.paused) other.pause();
+      });
+    });
+  });
+</script>
+</body>
+</html>
